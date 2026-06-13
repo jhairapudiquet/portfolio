@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Jhaira Pudiquet • Pink Portfolio</title>
+  <!-- Google Fonts for modern, elegant typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 for modern icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fdf2f8; /* soft pink white */
+      color: #2d1e2b;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    /* pink theme palette */
+    :root {
+      --pink-100: #ffe4ec;
+      --pink-200: #ffc2d6;
+      --pink-300: #ff9ebb;
+      --pink-400: #ff7aa2;
+      --pink-500: #f06292;
+      --pink-600: #e44d7b;
+      --pink-700: #c93664;
+      --deep-pink: #b82e5c;
+      --soft-bg: #fff5f9;
+      --card-bg: #ffffff;
+      --text-dark: #3b2e38;
+      --text-muted: #6d5d6b;
+      --gradient-hero: linear-gradient(135deg, #f9a8d4 0%, #f472b6 60%, #ec4899 100%);
+    }
+
+    /* header / hero */
+    header {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--gradient-hero);
+      color: white;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 280px;
+      height: 280px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -30px;
+      left: -30px;
+      width: 250px;
+      height: 250px;
+      background: rgba(255, 210, 225, 0.35);
+      border-radius: 50%;
+      filter: blur(45px);
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero span {
+      color: #fff0f5;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.1rem 0.6rem;
+      border-radius: 40px;
+      display: inline-block;
+      backdrop-filter: blur(10px);
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-top: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 2.2rem;
+      padding: 0.9rem 2.6rem;
+      background: white;
+      color: #c93664;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 12px 25px rgba(192, 75, 115, 0.25);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn:hover {
+      background: #ffe4ec;
+      color: #b82e5c;
+      box-shadow: 0 18px 30px rgba(216, 69, 112, 0.4);
+      transform: translateY(-3px);
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 8%;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.7rem;
+      margin-bottom: 3.5rem;
+      color: #b82e5c;
+      position: relative;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 90px;
+      height: 4px;
+      background: linear-gradient(to right, #f9a8d4, #ec4899);
+      margin: 0.8rem auto 0;
+      border-radius: 5px;
+    }
+
+    /* about grid */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3.5rem;
+      align-items: center;
+      background: rgba(255, 240, 245, 0.7);
+      backdrop-filter: blur(12px);
+      background: #ffffff;
+      border-radius: 48px;
+      padding: 2.5rem;
+      box-shadow: 0 25px 40px -15px rgba(236, 72, 153, 0.2);
+      border: 1px solid #ffd9e8;
+    }
+
+    .profile {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      aspect-ratio: 1/1;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #fbcfe8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 80px;
+      margin: 0 auto;
+      box-shadow: 0 15px 30px rgba(219, 112, 147, 0.25);
+      border: 4px solid white;
+      transition: transform 0.4s;
+      background: #fce7f3;
+    }
+
+    .profile:hover {
+      transform: scale(1.02);
+    }
+
+    .about-text p {
+      font-size: 1.2rem;
+      color: #3b2e38;
+      margin-bottom: 1.2rem;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .about-text i {
+      color: #c93664;
+      margin-right: 0.3rem;
+    }
+
+    /* skills & projects cards */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .skill-card {
+      background: #ffffff;
+      padding: 2rem 1.5rem;
+      border-radius: 32px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(236, 72, 153, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid #ffe0ed;
+      backdrop-filter: blur(8px);
+      font-weight: 500;
+      color: #4a2e40;
+    }
+
+    .skill-card i {
+      font-size: 2.3rem;
+      color: #ec4899;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-10px);
+      background: #fff0f7;
+      border-color: #f9a8d4;
+      box-shadow: 0 25px 35px rgba(244, 114, 182, 0.25);
+    }
+
+    .skill-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #b82e5c;
+    }
+
+    .skill-card p {
+      font-size: 0.95rem;
+      color: #5b4a54;
+    }
+
+    /* education card */
+    .education {
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 40px;
+      box-shadow: 0 20px 35px rgba(219, 112, 147, 0.12);
+      border-left: 8px solid #ec4899;
+      transition: 0.3s;
+      margin-top: 0.5rem;
+    }
+
+    .education h3 {
+      font-size: 2rem;
+      color: #b82e5c;
+      margin-bottom: 0.5rem;
+    }
+
+    .education p {
+      font-size: 1.15rem;
+      color: #4b3845;
+    }
+
+    /* contact */
+    .contact {
+      text-align: center;
+      background: #fff5f9;
+      border-radius: 50px;
+      padding: 3.5rem 2rem;
+      box-shadow: inset 0 0 0 2px #ffe0f0;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      font-size: 1.2rem;
+    }
+
+    .contact-info div {
+      background: white;
+      padding: 1.2rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 10px 20px rgba(236, 72, 153, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 500;
+      color: #3b2e38;
+      border: 1px solid #ffd9e8;
+    }
+
+    .contact i {
+      color: #ec4899;
+      font-size: 1.5rem;
+    }
+
+    footer {
+      background: #fce4f0;
+      text-align: center;
+      padding: 2rem;
+      color: #8b5b74;
+      font-weight: 500;
+      border-top: 2px solid #ffc2d6;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+
+      .profile {
+        max-width: 200px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      section {
+        padding: 4rem 5%;
+      }
+
+      .contact-info {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.3rem;
+      }
+    }
+
+    /* additional font smoothing */
+    .skill-card, .education, .btn {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <h1>Hello, I'm <span>Jhaira Pudiquet</span></h1>
+      <p>Trainee at Lyceum of Aparri • 14 years old</p>
+      <a href="#about" class="btn"><i class="fas fa-heart" style="margin-right: 6px;"></i>Explore My Portfolio</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about">
+      <!-- profile image with fallback icon if image missing -->
+      <img src="myphoto.jpg" alt="Jhaira Pudiquet portrait" class="profile" onerror="this.onerror=null; this.style.display='none'; this.parentNode.querySelector('.profile-fallback').style.display='flex';">
+      <div class="profile-fallback" style="display: none; width:250px; height:250px; border-radius:50%; background:#fbcfe8; justify-content:center; align-items:center; font-size:80px; margin:auto; box-shadow:0 15px 30px rgba(219,112,147,0.25); border:4px solid white;">
+        <i class="fas fa-user" style="color:#db2777;"></i>
+      </div>
+
+      <div class="about-text">
+        <p>
+          <i class="fas fa-sparkles"></i> 
+          I am a dedicated trainee at <strong>Lyceum of Aparri</strong> with a deep passion for technology, 
+          web development, and continuous learning. I enjoy crafting beautiful websites, solving technical challenges, 
+          and designing digital experiences that feel warm and intuitive.
+        </p>
+        <p>
+          <i class="fas fa-heart" style="color:#ec4899;"></i> 
+          My goal is to continuously improve my skills, gain real-world experience, and contribute 
+          to projects that make a difference. I believe in creativity, empathy, and code that shines.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">My Skills</h2>
+    <div class="skills">
+      <div class="skill-card">
+        <i class="fab fa-html5"></i>
+        Basic HTML5
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-css3-alt"></i>
+        CSS3
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-mobile-alt"></i>
+        AI Tools Responsive Design
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-file-alt"></i>
+        Microsoft Office
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-users"></i>
+        Teamwork
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-lightbulb"></i>
+        Problem Solving
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Education</h2>
+    <div class="education">
+      <h3><i class="fas fa-graduation-cap" style="margin-right: 10px; color:#ec4899;"></i>Lyceum of Aparri</h3>
+      <p><strong>Trainee / Student</strong></p>
+      <p style="margin-top: 0.8rem;">
+        Currently enhancing my technical knowledge and practical skills in Information Technology, 
+        web development, and computer systems. Exploring modern design and development workflows.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Projects</h2>
+    <div class="skills">
+      <div class="skill-card">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Portfolio Website</h3>
+        <p>Personal pink-themed portfolio showcasing skills and achievements.</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-school"></i>
+        <h3>School Project</h3>
+        <p>Developed academic projects using modern web technologies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2 class="section-title">Contact Me</h2>
+    <div class="contact-info">
+      <div><i class="fas fa-envelope"></i> jhairasejalbo@email.com</div>
+      <div><i class="fas fa-phone-alt"></i> 09657661140</div>
+      <div><i class="fas fa-map-marker-alt"></i> Aparri, Cagayan, Philippines</div>
+    </div>
+    <p style="margin-top: 2.5rem; color: #b06b84; font-style: italic;">
+      Let's create something beautiful together ✨
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 Jhaira Pudiquet • Crafted with <i class="fas fa-heart" style="color:#ec4899;"></i> and pink vibes</p>
+  </footer>
+</body>
+</html>
